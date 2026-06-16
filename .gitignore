@@ -1,0 +1,4 @@
+/.env.local
+/.next
+/directory.md
+node_modules

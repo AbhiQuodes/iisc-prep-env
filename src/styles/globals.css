@@ -1,0 +1,143 @@
+/**
+ * @file src/styles/globals.css
+ * @description Global stylesheet managing typography, custom scrollbars, glassmorphism layers,
+ * and hardware-accelerated CSS 3D perspectives for the notebook environment.
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Premium Executive Graphite Theme Variables */
+  --bg-concentration: #0c0c0e; /* Deep, neutral charcoal, easy on the eyes */
+  --panel-glass: #293547;; /* Muted zinc glass */
+  --border-glass: rgba(255, 255, 255, 0.06); /* Barely-there frosted edge */
+  --text-primary: #f4f4f5; /* Crisp, clean off-white */
+  --text-secondary: #a1a1aa; /* Sophisticated muted gray */
+  --accent-glow: rgba(0, 0, 0, 0.4); /* Natural depth shadow, completely removing neon light */
+  --notebook-paper: #fafafa; /* Clean, premium paper tone */
+  --notebook-text: #27272a;
+  --notebook-line: #e4e4e7;
+}
+
+body {
+  background-color: var(--bg-concentration);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  overflow-x: hidden;
+  letter-spacing: -0.01em;
+}
+
+/* Eliminate distracting scrolling visual artifacts */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ==========================================
+ * COGNITIVE FOCUS & GLASSMORPHISM LAYER UTILITIES
+ * ========================================== */
+.premium-glass-panel {
+  background: var(--panel-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-glass);
+  box-shadow: 0 4px 24px 0 rgba(0, 0, 0, 0.2);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.premium-glass-panel:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 var(--accent-glow);
+}
+
+/* Masked selection state interactions to ensure concentration stability */
+.interactive-option-node {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.interactive-option-node:focus-within,
+.interactive-option-node:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.15); /* Soft silver border instead of bright blue */
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================
+ * HARDWARE-ACCELERATED VIRTUAL NOTEBOOK (3D TRANSLATIONS)
+ * ========================================== */
+.notebook-container {
+  perspective: 1500px;
+  position: relative;
+}
+
+.notebook-book-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease-in-out;
+}
+
+.notebook-page {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  top: 0;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  transition: transform 0.6s cubic-bezier(0.645, 0.045, 0.355, 1);
+  background-color: var(--notebook-paper);
+  color: var(--notebook-text);
+  box-shadow: inset 2px 0 15px rgba(0, 0, 0, 0.03);
+}
+
+/* Structural lines for the simulated notebook layout */
+.notebook-paper-lined {
+  background-image: linear-gradient(var(--notebook-line) 1px, transparent 1px);
+  background-size: 100% 2.5rem;
+  line-height: 2.5rem;
+}
+
+/* Trigger transformations to handle fluid, seamless page flips */
+.notebook-page.flipped {
+  transform: rotateY(-180deg);
+  z-index: 10;
+}
+
+.notebook-page-front,
+.notebook-page-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.notebook-page-back {
+  transform: rotateY(180deg);
+  background-color: #f4f4f5; /* Slightly darker than front for depth */
+  border-right: 1px solid rgba(0, 0, 0, 0.04);
+}
+/* Safely pad elements above the physical mobile screen notch/home bar */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
